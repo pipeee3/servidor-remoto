@@ -48,6 +48,18 @@ wss.on('connection', (ws) => {
       }
     }
 
+    if (msg.type === 'touch' && ws.role === 'pc') {
+      if (phoneClient && phoneClient.readyState === WebSocket.OPEN) {
+        safeSend(phoneClient, { type: 'touch', x: msg.x, y: msg.y })
+      }
+    }
+
+    if (msg.type === 'swipe' && ws.role === 'pc') {
+      if (phoneClient && phoneClient.readyState === WebSocket.OPEN) {
+        safeSend(phoneClient, { type: 'swipe', x1: msg.x1, y1: msg.y1, x2: msg.x2, y2: msg.y2 })
+      }
+    }
+
     if (msg.type === 'phone_action' && ws.role === 'phone') {
       broadcast(pcClients, { type: 'phone_action', action: msg.action })
     }
