@@ -51,6 +51,10 @@ wss.on('connection', (ws) => {
     if (msg.type === 'phone_action' && ws.role === 'phone') {
       broadcast(pcClients, { type: 'phone_action', action: msg.action })
     }
+
+    if (msg.type === 'screen' && ws.role === 'phone') {
+      broadcast(pcClients, { type: 'screen', data: msg.data })
+    }
   })
 
   ws.on('close', () => {
